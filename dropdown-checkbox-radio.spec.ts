@@ -1,45 +1,36 @@
+
 import { test } from '@playwright/test';
 import { DropdownCheckboxRadioPage } from '../pages/DropdownCheckboxRadioPage';
 
-test.describe('Dropdown Checkbox Radio Buttons', () => {
-
+test.describe('Dropdown Checkbox Radio Buttons Tests', () => {
     test.beforeEach(async ({ page }) => {
-        const radioPage = new DropdownCheckboxRadioPage(page);
-        await radioPage.navigate();
+        // Navigate to the page before each test
+        const dropdownCheckboxRadioPage = new DropdownCheckboxRadioPage(page);
+        await dropdownCheckboxRadioPage.navigate();
     });
 
     test('Select Python in Dropdown', async ({ page }) => {
-        const radioPage = new DropdownCheckboxRadioPage(page);
-
-        await radioPage.selectPythonDropdown();
+        const dropdownCheckboxRadioPage = new DropdownCheckboxRadioPage(page);
+        await dropdownCheckboxRadioPage.selectPythonDropdown();
     });
 
     test('Verify Default Checkboxes', async ({ page }) => {
-        const radioPage = new DropdownCheckboxRadioPage(page);
-
-        await radioPage.verifyDefaultCheckboxes();
+        const dropdownCheckboxRadioPage = new DropdownCheckboxRadioPage(page);
+        await dropdownCheckboxRadioPage.verifyDefaultCheckboxes();
     });
 
-    test(' Tick All Checkboxes', async ({ page }) => {
-        const radioPage = new DropdownCheckboxRadioPage(page);
-
-        await radioPage.selectAllCheckboxes();
+    test('Select All Checkboxes', async ({ page }) => {
+        const dropdownCheckboxRadioPage = new DropdownCheckboxRadioPage(page);
+        await dropdownCheckboxRadioPage.selectAllCheckboxes();
     });
 
-    test('Verify Radio Buttons Using Loop', async ({ page }) => {
-        const radioPage = new DropdownCheckboxRadioPage(page);
-
-        await radioPage.verifyAllRadioButtons();
+    test('Verify All Radio Buttons', async ({ page }) => {
+        const dropdownCheckboxRadioPage = new DropdownCheckboxRadioPage(page);
+        await dropdownCheckboxRadioPage.verifyAllRadioButtons();
     });
 
     test('Verify Selected and Disabled Section', async ({ page }) => {
-        const radioPage = new DropdownCheckboxRadioPage(page);
-
-        await radioPage.verifySelectedAndDisabledSection();
+        const dropdownCheckboxRadioPage = new DropdownCheckboxRadioPage(page);
+        await dropdownCheckboxRadioPage.verifySelectedAndDisabledSection();
     });
-    test.afterAll(async () => {
-        console.log('All tests are validated for Dropdown, Checkbox, and Radio Buttons page');
-        
-    });
-
 });
