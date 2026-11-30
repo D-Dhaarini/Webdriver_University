@@ -1,13 +1,15 @@
+import { chromium } from 'playwright';
 import { Page, Locator, expect } from '@playwright/test';
 
 export class DropdownCheckboxRadioPage {
-    readonly page: Page;
+    private page: any;
+    private browser: any;
 
     // Dropdown
-    readonly programmingLanguageDropdown: Locator;
+    private programmingLanguageDropdown: any;
 
     // Checkboxes
-    readonly checkboxes: Locator;
+    private checkboxes: any;
 
     // Radio Buttons
     readonly radioButtons: Locator;
@@ -17,14 +19,11 @@ export class DropdownCheckboxRadioPage {
     readonly pumpkinRadio: Locator;
     readonly fruitDropdown: Locator;
 
-    constructor(page: Page) {
+    constructor(page: any) {
         this.page = page;
 
-        this.programmingLanguageDropdown = page.locator('#dropdowm-menu-1');
-
-        this.checkboxes = page.locator(
-            'input[type="checkbox"]'
-        );
+        this.programmingLanguageDropdown = this.page.locator('#dropdowm-menu-1');
+        this.checkboxes = this.page.locator('input[type="checkbox"]');
 
         this.radioButtons = page.locator(
             'input[type="radio"][name="color"]'
@@ -42,32 +41,23 @@ export class DropdownCheckboxRadioPage {
         console.log('Navigated to Dropdown, Checkbox, and Radio Buttons page');
     }
 
-    // F1
     async selectPythonDropdown() {
         await this.programmingLanguageDropdown.selectOption('python');
-
-        await expect(this.programmingLanguageDropdown).toHaveValue(
-            'python'
-        );
+        await expect(this.programmingLanguageDropdown).toHaveValue('python');
         console.log('The value of the dropdown is: ' + (await this.programmingLanguageDropdown.inputValue()));
     }
 
-    // F2
     async verifyDefaultCheckboxes() {
         const count = await this.checkboxes.count();
-
         for (let i = 0; i < count; i++) {
             const checkbox = this.checkboxes.nth(i);
-
             if (await checkbox.isChecked()) {
                 console.log(`Default selected checkbox is Checkbox ${i + 1}`);
             }
         }
-
         await expect(this.checkboxes.nth(2)).toBeChecked();
     }
 
-    // F3
     async selectAllCheckboxes() {
         const count = await this.checkboxes.count();
 
@@ -85,7 +75,6 @@ export class DropdownCheckboxRadioPage {
         }
     }
 
-    // F4
     async verifyAllRadioButtons() {
         const count = await this.radioButtons.count();
 
@@ -105,13 +94,11 @@ export class DropdownCheckboxRadioPage {
         }
     }
 
-    // F5
     async verifySelectedAndDisabledSection() {
         await expect(this.cabbageRadio).toBeDisabled();
 
         await expect(this.pumpkinRadio).toBeChecked();
         console.log("Selected radio button is: " + (await this.pumpkinRadio.getAttribute('value')));
-    
 
         const orangeOption = this.page.locator(
             '#fruit-selects option[value="orange"]'
@@ -120,3 +107,5 @@ export class DropdownCheckboxRadioPage {
         await expect(orangeOption).toBeDisabled();
     }
 }
+
+
